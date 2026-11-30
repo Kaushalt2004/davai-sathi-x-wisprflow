@@ -167,3 +167,74 @@ body[data-page=home] #app{max-width:1120px}
 }
 
 .btn.wa{background:#25D366;border-color:#25D366;color:#fff;align-self:center}
+
+/* ===== responsive: phones, tablets, short screens, wide monitors ===== */
+h1{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.2rem)}
+.home-top h1{font-size:clamp(1.4rem,1.05rem + 1.5vw,1.9rem)}
+.details-top h1{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.1rem)}
+.bubble{overflow-wrap:anywhere}
+.spread{flex-wrap:wrap}.spread>div:first-child{min-width:0;flex:1 1 180px}
+.timeline .what{min-width:0}.timeline .what strong{overflow-wrap:anywhere}
+img,svg{max-width:100%}
+
+/* phones and tablets: schedule and stock become a swipeable row, so the conversation and mic stay in view */
+@media(max-width:899px){
+  .side{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:2px 2px 8px;margin-inline:-18px;padding-inline:18px;scrollbar-width:none}
+  .side::-webkit-scrollbar{display:none}
+  .side>.card{flex:0 0 min(86%,340px);scroll-snap-align:start;max-height:300px;overflow-y:auto}
+  .side{scroll-padding-inline:18px}
+  .side .timeline li{grid-template-columns:auto 10px 1fr;row-gap:4px}
+  .side .timeline li>.badge{grid-column:3;justify-self:start}
+  .convo{min-height:140px}
+  #notice{bottom:calc(200px + env(safe-area-inset-bottom))}   /* toast above the mic, not on it */
+}
+@media(min-width:600px) and (max-width:899px){
+  #app,body[data-page=home] #app{max-width:820px}
+  .side>.card{flex-basis:calc(50% - 6px)}
+  .details .grid{grid-template-columns:1fr 1fr;align-items:start}
+}
+
+/* small phones */
+@media(max-width:380px){
+  #app{padding-inline:12px}
+  .side{margin-inline:-12px;padding-inline:12px;scroll-padding-inline:12px}
+  .card{padding:16px}
+  .btn{padding:10px 14px}
+  .timeline li{grid-template-columns:52px 10px 1fr auto;gap:8px}
+  .timeline .when{font-size:.8rem}
+  .badge{font-size:.72rem;padding:3px 8px}
+  .stats{gap:6px}.stat{padding:10px 6px}.stat strong{font-size:1.4rem}
+}
+@media(max-width:520px){
+  .grid.two,.grid.three{grid-template-columns:1fr}
+  .details-top h1{line-height:1.15}
+  .tabs{margin-inline:-18px;padding-inline:18px}
+}
+
+/* short screens (landscape phones, small laptop windows): a smaller mic */
+@media(max-height:720px){
+  .orb-wrap{width:118px;height:118px}
+  .orb,.ring{width:88px;height:88px}
+  .mic{transform:scale(.8)}.bars,.spinner{transform:scale(.8)}
+  .welcome .intro{font-size:1.05rem}
+  .convo{padding-block:10px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .home-top{gap:8px}.summary{margin-top:8px;padding-block:7px}
+  .side{display:none}
+}
+
+/* wide monitors */
+@media(min-width:1280px){
+  body[data-page=home] #app{max-width:1260px}
+  .home{grid-template-columns:minmax(0,1fr) 400px;gap:36px}
+  .bubble{max-width:72%}
+}
+
+/* hover effects only where there is a mouse */
+@media(hover:none){.btn.primary:hover{background:var(--accent)}}
+@media(max-width:899px) and (max-height:700px){
+  .side>.card{max-height:210px}
+  .how{display:none}            /* short phones: keep the mic clear */
+  .welcome .intro{font-size:1rem}
+}
