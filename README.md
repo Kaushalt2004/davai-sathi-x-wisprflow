@@ -1,3 +1,13 @@
+---
+title: Dawai Saathi
+emoji: 💊
+colorFrom: red
+colorTo: yellow
+sdk: docker
+app_port: 8000
+pinned: false
+---
+
 # Dawai Saathi
 
 Dawai Saathi gives parents a large, voice-first check-in and gives caregivers a shared view of medicines, symptoms, stock and alerts. The responsive web app and dedicated Android and iOS app use the same accounts and records.
