@@ -10,6 +10,7 @@ services:
     environment:
       DAWAI_DEMO: "1"            # shows "Try the parent / caregiver demo" buttons on the sign-in page
       DAWAI_DB: /data/dawai.sqlite3
+      DAWAI_SECURE_COOKIE: "0"   # plain http on localhost / LAN; use HTTPS + "1" in production
     env_file:
       - path: .env
         required: false          # works without a .env file
