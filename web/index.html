@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Dawai Saathi — Voice-First AI Medicine Companion</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FDFCFB',
+              100: '#FAF8F5',
+              200: '#F3EFEA',
+              300: '#E8E2D9',
+            },
+            dawai: {
+              green: '#15803D',
+              greenHover: '#166534',
+              emerald: '#10B981',
+              amber: '#D97706',
+              red: '#DC2626',
+              slate: '#1E293B'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .pulse-ring {
+      animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7); }
+      70% { transform: scale(1.05); box-shadow: 0 0 0 30px rgba(22, 163, 74, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    }
+    .wave-bar {
+      animation: wave 1.2s ease-in-out infinite alternate;
+    }
+    @keyframes wave {
+      0% { height: 8px; }
+      100% { height: 36px; }
+    }
+    .success-pop {
+      animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col antialiased selection:bg-green-100 selection:text-green-900">
+
+  <!-- TOP APP BAR -->
+  <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-cream-300 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-green-600 to-emerald-400 flex items-center justify-center text-white shadow-md">
+          <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <h1 class="text-xl font-bold tracking-tight text-slate-900">Dawai Saathi</h1>
+            <span class="bg-green-100 text-green-800 text-xs font-semibold px-2 py-0.5 rounded-full border border-green-200">Voice-First</span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">CogniCore™ Memory Powered Medicine Companion</p>
+        </div>
+      </div>
+
+      <!-- VIEW SELECTOR TABS -->
+      <nav class="flex items-center bg-cream-200 p-1 rounded-xl space-x-1">
+        <button id="nav-parent-btn" onclick="switchView('parent')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all shadow-sm bg-white text-slate-900 flex items-center space-x-1.5">
+          <span>👵</span>
+          <span>Aaji's Voice App</span>
+        </button>
+        <button id="nav-caregiver-btn" onclick="switchView('caregiver')" class="px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-slate-900 flex items-center space-x-1.5">
+          <span>👨‍⚕️</span>
+          <span>Caregiver Portal</span>
+        </button>
+        <button id="nav-cognicore-btn" onclick="switchView('cognicore')" class="px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-slate-900 flex items-center space-x-1.5">
+          <span>🧠</span>
+          <span>CogniCore Memory</span>
+        </button>
+      </nav>
+
+      <!-- LANGUAGE SELECTOR -->
+      <div class="flex items-center space-x-2">
+        <div class="relative">
+          <select id="lang-select" onchange="changeLanguage(this.value)" class="text-xs font-semibold bg-white border border-slate-200 rounded-lg py-1.5 pl-2.5 pr-7 text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 cursor-pointer">
+            <option value="Marathi" selected>मराठी (Marathi)</option>
+            <option value="Hindi">हिंदी (Hindi)</option>
+            <option value="Hinglish">Hinglish</option>
+            <option value="English">English</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-6xl w-full mx-auto p-4 md:p-6">
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: ELDERLY PARENT APPLICATION (AAJI)  -->
+    <!-- ========================================== -->
+    <section id="view-parent" class="max-w-2xl mx-auto space-y-6">
+
+      <!-- GREETING & DATE CARD (HIGH CONTRAST, LARGE TEXT) -->
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-cream-200 flex items-center justify-between">
+        <div>
+          <span class="text-sm font-bold text-green-700 uppercase tracking-wider bg-green-50 px-3 py-1 rounded-full border border-green-200" id="parent-greeting-badge">
+            Aaji's Medicine Companion
+          </span>
+          <h2 id="parent-name-heading" class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2">
+            Namaskar Aaji!
+          </h2>
+          <p id="current-datetime" class="text-base md:text-lg text-slate-600 font-medium mt-1">
+            Loading current time...
+          </p>
+        </div>
+        <div class="text-right">
+          <div class="inline-flex items-center space-x-1.5 bg-emerald-50 text-emerald-800 px-3 py-1.5 rounded-xl border border-emerald-200 text-sm font-semibold">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="active-language-label">मराठी</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEXT SCHEDULED MEDICINE CARD -->
+      <div id="next-medicine-card" class="bg-gradient-to-br from-amber-50 to-orange-50/40 rounded-3xl p-6 border-2 border-amber-200/80 shadow-sm">
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wide">Next Dose</span>
+              <span id="next-med-schedule" class="text-sm font-semibold text-amber-800">Morning 8:00 AM</span>
+            </div>
+            <h3 id="next-med-name" class="text-3xl md:text-4xl font-black text-slate-900 mt-2">
+              BP tablet <span id="next-med-dose" class="text-2xl font-bold text-amber-800">5mg</span>
+            </h3>
+            <p id="next-med-instructions" class="text-base text-slate-600 font-medium mt-1">
+              After morning tea/breakfast
+            </p>
+          </div>
+          <div class="text-right bg-white/90 backdrop-blur rounded-2xl p-3 border border-amber-200 shadow-sm">
+            <p class="text-xs text-slate-500 font-bold uppercase">Remaining</p>
+            <p id="next-med-remaining" class="text-2xl font-extrabold text-slate-900">12</p>
+            <p class="text-xs text-slate-500 font-medium">pills</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- VOICE CONVERSATION INTERACTION ZONE -->
+      <div class="bg-white rounded-3xl p-8 shadow-md border border-cream-200 text-center relative overflow-hidden">
+
+        <!-- CONTEXTUAL SPOKEN PROMPT BUBBLE -->
+        <div id="spoken-question-box" class="bg-cream-100 border border-cream-300 rounded-2xl p-5 mb-8 transition-all">
+          <div class="flex items-center justify-center space-x-2 text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+            <i data-lucide="volume-2" class="w-4 h-4 text-green-600"></i>
+            <span>Dawai Saathi Awaaz</span>
+          </div>
+          <p id="current-question-text" class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-snug">
+            "Namaskar Aaji, kal tumhala thoda chakkar yet hota. Aaj kasa vatat ahe? Ani BP chi goli ghetli ka?"
+          </p>
+          <!-- Spoken Audio Replay Button -->
+          <button onclick="speakCurrentQuestion()" class="mt-3 inline-flex items-center space-x-1.5 text-xs font-bold text-green-700 bg-green-50 hover:bg-green-100 px-3 py-1 rounded-full border border-green-200 transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Punha Aika (Listen Again)</span>
+          </button>
+        </div>
+
+        <!-- ENORMOUS CIRCULAR TALK BUTTON ("BAAT KAREIN") -->
+        <div class="my-6 relative flex flex-col items-center justify-center">
+          <button id="talk-btn" onclick="toggleVoiceCheckIn()" class="w-48 h-48 md:w-56 md:h-56 rounded-full bg-gradient-to-tr from-green-700 via-green-600 to-emerald-500 text-white shadow-2xl flex flex-col items-center justify-center transition-transform active:scale-95 hover:scale-105 border-8 border-green-100 focus:outline-none">
+            <i id="talk-icon" data-lucide="mic" class="w-16 h-16 md:w-20 md:h-20 mb-2"></i>
+            <span id="talk-btn-label" class="text-2xl md:text-3xl font-black tracking-tight">Baat Karein</span>
+            <span id="talk-sub-label" class="text-xs md:text-sm font-semibold opacity-90">बोला / बात करें</span>
+          </button>
+
+          <!-- LIVE VOICE WAVE VISUALIZER (VISIBLE WHILE LISTENING) -->
+          <div id="listening-indicator" class="hidden mt-4 flex flex-col items-center">
+            <div class="flex items-center space-x-1.5 h-10">
+              <span class="w-1.5 bg-green-600 rounded-full wave-bar" style="animation-delay: 0.1s"></span>
+              <span class="w-1.5 bg-green-600 rounded-full wave-bar" style="animation-delay: 0.3s"></span>
+              <span class="w-1.5 bg-green-600 rounded-full wave-bar" style="animation-delay: 0.2s"></span>
+              <span class="w-1.5 bg-green-600 rounded-full wave-bar" style="animation-delay: 0.4s"></span>
+              <span class="w-1.5 bg-green-600 rounded-full wave-bar" style="animation-delay: 0.15s"></span>
+            </div>
+            <p id="live-speech-preview" class="text-base font-bold text-green-800 mt-1 italic">
+              "Aaji, aapan bola... (Listening...)"
+            </p>
+          </div>
+        </div>
+
+        <!-- RECENT USER TRANSCRIPT FEEDBACK -->
+        <div id="transcript-display-box" class="min-h-[40px] text-sm text-slate-500 font-medium">
+          <span id="transcript-text">Press the big green button and speak naturally.</span>
+        </div>
+
+        <!-- LARGE GREEN TICK SUCCESS CONFIRMATION OVERLAY -->
+        <div id="dose-taken-overlay" class="hidden my-4 p-6 bg-emerald-50 border-2 border-emerald-400 rounded-3xl success-pop">
+          <div class="w-20 h-20 mx-auto rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-lg mb-3">
+            <i data-lucide="check" class="w-12 h-12 stroke-[3]"></i>
+          </div>
+          <h4 id="dose-taken-title" class="text-2xl font-black text-emerald-900">
+            BP tablet Record Zali! (Taken)
+          </h4>
+          <p id="dose-taken-desc" class="text-base font-semibold text-emerald-700 mt-1">
+            "Theek ahe Aaji, tumhi BP chi goli ghetli. Dhanyavaad!"
+          </p>
+        </div>
+
+        <!-- EMERGENCY CRITICAL ALERT BANNER -->
+        <div id="emergency-banner" class="hidden my-4 p-6 bg-red-50 border-2 border-red-500 rounded-3xl text-left">
+          <div class="flex items-center space-x-3 mb-2">
+            <div class="w-12 h-12 rounded-full bg-red-600 text-white flex items-center justify-center font-bold">
+              <i data-lucide="alert-triangle" class="w-7 h-7"></i>
+            </div>
+            <div>
+              <h4 class="text-xl font-extrabold text-red-900">Emergency Alert Sent to Caregiver</h4>
+              <p class="text-sm font-semibold text-red-700">Serious symptom reported. Immediate assistance triggered.</p>
+            </div>
+          </div>
+          <p id="emergency-guidance-text" class="text-base text-red-800 font-bold bg-white p-3 rounded-xl border border-red-200">
+            Please call emergency 108 or your doctor immediately. Rohan has been notified.
+          </p>
+          <a href="tel:108" class="mt-3 inline-block bg-red-600 text-white text-base font-bold px-5 py-2.5 rounded-xl shadow hover:bg-red-700">
+            🚨 Call 108 Emergency Now
+          </a>
+        </div>
+
+        <!-- LARGE BACKUP CONFIRMATION BUTTONS ("HAAN, LI" & "NAHI LI") -->
+        <div id="backup-buttons-container" class="mt-6 pt-6 border-t border-cream-200">
+          <p class="text-sm font-bold text-slate-500 uppercase tracking-wide mb-3">
+            Or confirm directly with one tap:
+          </p>
+          <div class="grid grid-cols-2 gap-4">
+            <button onclick="handleBackupButton('TAKEN')" class="py-5 px-6 rounded-2xl bg-green-600 hover:bg-green-700 text-white text-2xl font-black shadow-lg transition active:scale-95 flex items-center justify-center space-x-2">
+              <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+              <span>Haan, Li (हो घेतली)</span>
+            </button>
+            <button onclick="handleBackupButton('NOT_TAKEN')" class="py-5 px-6 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-2xl font-black shadow transition active:scale-95 flex items-center justify-center space-x-2">
+              <i data-lucide="x-circle" class="w-8 h-8 text-red-500"></i>
+              <span>Nahi Li (नाही घेतली)</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- EMERGENCY CONTACT CARD -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-cream-200 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center">
+            <i data-lucide="phone-call" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-xs text-slate-500 font-bold uppercase">Emergency Contact</p>
+            <p id="parent-caregiver-info" class="text-base font-extrabold text-slate-900">Rohan (Beta) — +91 98201 99999</p>
+          </div>
+        </div>
+        <a id="emergency-call-link" href="tel:+919820199999" class="bg-red-50 text-red-700 hover:bg-red-100 font-bold text-sm px-4 py-2 rounded-xl border border-red-200 transition flex items-center space-x-1.5">
+          <span>Call Beta</span>
+        </a>
+      </div>
+
+    </section>
+
+    <!-- ============================================== -->
+    <!-- VIEW 2: CAREGIVER DASHBOARD (ROHAN'S PORTAL)  -->
+    <!-- ============================================== -->
+    <section id="view-caregiver" class="hidden space-y-6">
+
+      <!-- CAREGIVER HEADER & PARENT PROFILE CARD -->
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-cream-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-0.5 rounded-full">Caregiver Portal</span>
+            <span class="text-xs text-slate-500 font-medium">Monitoring Aaji (Pune, Maharashtra)</span>
+          </div>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">
+            Aaji's Health & Medication Dashboard
+          </h2>
+          <p class="text-sm text-slate-600 mt-0.5">
+            Caregiver: <strong class="text-slate-800">Rohan (Son)</strong> • Primary Language: <strong>Marathi</strong> • Age: <strong>68</strong>
+          </p>
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <!-- WhatsApp Preview Modal Button -->
+          <button onclick="openWhatsAppModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow flex items-center space-x-2 transition">
+            <i data-lucide="message-square" class="w-4 h-4"></i>
+            <span>WhatsApp Preview</span>
+          </button>
+          <!-- Trigger Manual Check-in Button -->
+          <button onclick="triggerRemoteCheckIn()" class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow flex items-center space-x-2 transition">
+            <i data-lucide="play" class="w-4 h-4 text-green-400"></i>
+            <span>Start Voice Check-in</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KEY HEALTH METRICS / ADHERENCE STATS -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <!-- Stat 1: Today's Adherence -->
+        <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 mb-1">
+            <span class="text-xs font-bold uppercase tracking-wide">Today's Adherence</span>
+            <i data-lucide="check-check" class="w-5 h-5 text-emerald-600"></i>
+          </div>
+          <div class="flex items-baseline space-x-2">
+            <span id="stat-adherence-pct" class="text-3xl font-extrabold text-slate-900">100%</span>
+            <span id="stat-doses-count" class="text-xs font-semibold text-slate-500">2 / 2 taken</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-1.5 mt-3 overflow-hidden">
+            <div id="stat-adherence-bar" class="bg-emerald-500 h-1.5 rounded-full" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <!-- Stat 2: Missed Doses -->
+        <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 mb-1">
+            <span class="text-xs font-bold uppercase tracking-wide">Missed Doses (7d)</span>
+            <i data-lucide="alert-circle" class="w-5 h-5 text-amber-500"></i>
+          </div>
+          <span id="stat-missed-count" class="text-3xl font-extrabold text-slate-900">1</span>
+          <p class="text-xs text-slate-500 mt-2 font-medium">Day -4 Sugar tablet evening</p>
+        </div>
+
+        <!-- Stat 3: Reported Symptoms -->
+        <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 mb-1">
+            <span class="text-xs font-bold uppercase tracking-wide">Reported Symptoms</span>
+            <i data-lucide="activity" class="w-5 h-5 text-rose-500"></i>
+          </div>
+          <span id="stat-symptoms-count" class="text-3xl font-extrabold text-rose-600">1</span>
+          <p class="text-xs text-rose-600 mt-2 font-semibold">Dizziness yesterday (BP med)</p>
+        </div>
+
+        <!-- Stat 4: Low Inventory Alert -->
+        <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 mb-1">
+            <span class="text-xs font-bold uppercase tracking-wide">Low Pill Count</span>
+            <i data-lucide="package-alert" class="w-5 h-5 text-amber-600"></i>
+          </div>
+          <span id="stat-low-stock-count" class="text-3xl font-extrabold text-amber-600">1 Med</span>
+          <p class="text-xs text-amber-700 mt-2 font-bold">Sugar tablet: 4 pills left</p>
+        </div>
+      </div>
+
+      <!-- MEDICINE MANAGEMENT LIST (EXACT PRESCRIBED DETAILS PRESERVED) -->
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-cream-200">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Prescribed Medications</h3>
+            <p class="text-xs text-slate-500">Preserved exactly as prescribed. Never automatically renamed or rounded.</p>
+          </div>
+          <span class="text-xs font-bold text-green-700 bg-green-50 px-3 py-1 rounded-full border border-green-200">
+            2 Active Schedules
+          </span>
+        </div>
+
+        <div id="caregiver-medicines-list" class="space-y-3">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- SEVEN-DAY ADHERENCE HISTORY TABLE -->
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-cream-200">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">7-Day Adherence Timeline</h3>
+            <p class="text-xs text-slate-500">Complete verification history including confirmation times and symptoms.</p>
+          </div>
+          <span class="text-xs font-medium text-slate-500">Synced across Web & Mobile</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-100 text-xs font-bold text-slate-400 uppercase tracking-wider">
+                <th class="py-3 px-3">Date</th>
+                <th class="py-3 px-3">Medicine</th>
+                <th class="py-3 px-3">Prescribed Dose</th>
+                <th class="py-3 px-3">Scheduled</th>
+                <th class="py-3 px-3">Confirmed At</th>
+                <th class="py-3 px-3">Status</th>
+                <th class="py-3 px-3">Symptoms / Notes</th>
+              </tr>
+            </thead>
+            <tbody id="adherence-table-body" class="divide-y divide-slate-100">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CAREGIVER ALERTS FEED -->
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-cream-200">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Caregiver Notification Alerts</h3>
+            <p class="text-xs text-slate-500">Automated triggers for missed doses, low inventory, and serious symptoms.</p>
+          </div>
+          <span id="alerts-count-badge" class="bg-red-100 text-red-800 text-xs font-bold px-2.5 py-0.5 rounded-full">
+            2 Alerts
+          </span>
+        </div>
+        <div id="caregiver-alerts-list" class="space-y-3">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================================== -->
+    <!-- VIEW 3: COGNICORE LIVE COGNITIVE MEMORY        -->
+    <!-- ============================================== -->
+    <section id="view-cognicore" class="hidden space-y-6">
+
+      <div class="bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 rounded-3xl p-6 text-white shadow-xl">
+        <div class="flex items-center space-x-3 mb-2">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-400 flex items-center justify-center">
+            <i data-lucide="brain" class="w-6 h-6 text-purple-300"></i>
+          </div>
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight">CogniCore™ Memory Architecture</h2>
+            <p class="text-xs text-purple-300 font-medium">Cognitive Memory Layer • Contextual Recall • Zero Cross-Parent Leakage</p>
+          </div>
+        </div>
+        <p class="text-sm text-slate-300 max-w-3xl mt-2 leading-relaxed">
+          Before every conversation, CogniCore retrieves the parent's last 3 check-ins, tracks symptoms across days, and separates
+          <strong>Confirmed Facts</strong>, <strong>Uncertain Statements</strong>, and <strong>Inferred Information</strong>.
+        </p>
+      </div>
+
+      <!-- COMPACT CONTEXT BRIEF PROMPT INJECTION -->
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-cream-200">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center space-x-2">
+            <i data-lucide="file-code" class="w-5 h-5 text-purple-600"></i>
+            <h3 class="text-base font-bold text-slate-900">Compact Context Brief (Injected into Check-in)</h3>
+          </div>
+          <span class="text-xs font-mono bg-purple-50 text-purple-700 px-2.5 py-1 rounded-md border border-purple-200">
+            parent_id: parent_aaji_001
+          </span>
+        </div>
+        <pre id="cognicore-brief-raw" class="bg-slate-900 text-emerald-400 font-mono text-xs p-4 rounded-2xl overflow-x-auto whitespace-pre-wrap leading-relaxed shadow-inner">
+Loading CogniCore context brief...
+        </pre>
+      </div>
+
+      <!-- THREE PILLARS: CONFIRMED FACTS, UNCERTAIN STATEMENTS, INFERRED INFO -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Confirmed Facts -->
+        <div class="bg-white rounded-2xl p-5 border border-emerald-200 shadow-sm">
+          <div class="flex items-center space-x-2 text-emerald-800 font-bold text-sm mb-3">
+            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
+            <span>Confirmed Facts (100% verified)</span>
+          </div>
+          <ul id="cognicore-facts-list" class="space-y-2 text-xs text-slate-600 font-medium">
+            <!-- Populated -->
+          </ul>
+        </div>
+
+        <!-- Uncertain Statements -->
+        <div class="bg-white rounded-2xl p-5 border border-amber-200 shadow-sm">
+          <div class="flex items-center space-x-2 text-amber-800 font-bold text-sm mb-3">
+            <i data-lucide="help-circle" class="w-4 h-4 text-amber-600"></i>
+            <span>Uncertain Statements (Verify gently)</span>
+          </div>
+          <ul id="cognicore-uncertain-list" class="space-y-2 text-xs text-slate-600 font-medium">
+            <!-- Populated -->
+          </ul>
+        </div>
+
+        <!-- Inferred Information -->
+        <div class="bg-white rounded-2xl p-5 border border-purple-200 shadow-sm">
+          <div class="flex items-center space-x-2 text-purple-800 font-bold text-sm mb-3">
+            <i data-lucide="sparkles" class="w-4 h-4 text-purple-600"></i>
+            <span>Inferred Information (AI Insights)</span>
+          </div>
+          <ul id="cognicore-inferred-list" class="space-y-2 text-xs text-slate-600 font-medium">
+            <!-- Populated -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- EPISODIC MEMORIES LOG -->
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-cream-200">
+        <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center space-x-2">
+          <i data-lucide="history" class="w-5 h-5 text-indigo-600"></i>
+          <span>Recent Episodic Check-In Memories</span>
+        </h3>
+        <div id="cognicore-episodes-list" class="space-y-3">
+          <!-- Populated -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ============================================== -->
+  <!-- MODAL: SIMULATED WHATSAPP NOTIFICATION PREVIEW -->
+  <!-- ============================================== -->
+  <div id="whatsapp-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="bg-[#ECE5DD] max-w-md w-full rounded-3xl overflow-hidden shadow-2xl border border-slate-300 flex flex-col">
+      <!-- WhatsApp Header -->
+      <div class="bg-[#075E54] text-white p-3.5 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-full bg-emerald-400 text-slate-900 flex items-center justify-center font-bold text-lg shadow">
+            💊
+          </div>
+          <div>
+            <h4 class="font-bold text-sm">Dawai Saathi Assistant</h4>
+            <p class="text-[11px] text-emerald-200">Official Caregiver Alert Bot</p>
+          </div>
+        </div>
+        <button onclick="closeWhatsAppModal()" class="text-white hover:text-emerald-200 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Disclaimer Banner -->
+      <div class="bg-amber-100 border-b border-amber-200 text-amber-900 text-xs px-4 py-2 font-medium flex items-center justify-between">
+        <span>⚠️ <strong>Simulated Preview:</strong> Realistic WhatsApp notification view for Rohan.</span>
+      </div>
+
+      <!-- Messages Body -->
+      <div id="whatsapp-messages-body" class="p-4 space-y-3 max-h-96 overflow-y-auto">
+        <!-- Dynamically injected bubbles -->
+      </div>
+
+      <!-- Bottom action -->
+      <div class="bg-white p-3 text-center border-t border-slate-200">
+        <button onclick="closeWhatsAppModal()" class="w-full bg-[#25D366] hover:bg-[#20BA5A] text-white font-bold py-2.5 rounded-xl text-sm transition">
+          Close WhatsApp Preview
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script logic -->
+  <script src="/app.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dawai Saathi | Pitch deck</title>
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#dfe8dc;font-family:"Segoe UI",Arial,sans-serif;color:#223128}
+.slide{position:relative;width:1280px;height:720px;overflow:hidden;padding:64px 72px 68px;margin:20px auto;background:#f7f7ef;break-after:page}
+.slide:last-child{break-after:auto}
+.dark{color:#fffefa;background:#143d2d}
+.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:700}
+.mark{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#195e43;color:white;font-size:25px;line-height:1}
+.dark .mark{background:#d9e9d7;color:#143d2d}
+.kicker{margin:36px 0 12px;text-transform:uppercase;font-weight:750;letter-spacing:2px;color:#195e43;font-size:15px}
+.dark .kicker{color:#bedcc5}
+h1,h2,h3,p{margin:0}
+h1{font-size:78px;line-height:1.02;letter-spacing:-4px}
+h2{font-size:52px;line-height:1.1;letter-spacing:-1.9px}
+h3{font-size:25px;line-height:1.2;letter-spacing:-.4px}
+p{font-size:21px;line-height:1.44;color:#516258}
+.dark p{color:#e0eee4}
+.lead{max-width:800px;margin:18px 0 0;font-size:25px}
+.footer{position:absolute;bottom:28px;left:72px;right:72px;display:flex;justify-content:space-between;border-top:1px solid #ccd8ca;padding-top:11px;font-size:14px;font-weight:650;color:#516258}
+.dark .footer{color:#c5dacc;border-color:#4b6e5c}
+.cover{display:grid;grid-template-columns:1fr 345px;gap:58px;align-items:center}
+.cover .kicker{margin-top:78px}
+.cover h1{max-width:620px}
+.voice-figure{width:320px;min-height:380px;margin:75px 0 0;background:#e1ecde;color:#143d2d;border-radius:29px;padding:24px;text-align:center;display:grid;justify-items:center;align-content:center;gap:17px;border:1px solid #c3d7c4}
+.voice-figure p{color:#3e5847;font-size:17px}
+.orb{width:144px;height:144px;border-radius:50%;background:#195e43;color:#fffefa;box-shadow:0 0 0 6px #f6fbf4,0 0 0 11px #c5dac5;display:grid;place-items:center;font-size:25px;font-weight:750}
+.grid{display:grid;gap:16px;margin-top:31px}
+.two{grid-template-columns:1fr 1fr}
+.three{grid-template-columns:1fr 1fr 1fr}
+.card{padding:24px;border-radius:18px;background:#fffefa;border:1px solid #d8e1d7}
+.card p{margin-top:11px;font-size:19px}
+.card .tag{display:block;margin-bottom:10px;color:#195e43;font-size:15px;font-weight:750;letter-spacing:1px;text-transform:uppercase}
+.accent{background:#e3eddf}
+.dark .card{background:#204d38;border-color:#466a57}
+.dark .card .tag{color:#cae5ce}
+.quote{padding:20px 26px;margin-top:23px;background:#e3eddf;border-left:5px solid #195e43;border-radius:0 15px 15px 0;color:#143d2d;font-weight:650;font-size:22px}
+.flow{display:grid;grid-template-columns:1fr 52px 1fr 52px 1fr;align-items:center;margin-top:39px}
+.flow .card{min-height:147px}
+.arrow{text-align:center;color:#195e43;font-size:32px;font-weight:700}
+.note{margin-top:22px;max-width:1000px;font-size:18px}
+.urgent{border-left:5px solid #a14337}
+.milestones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:28px}
+.milestones strong{display:block;font-size:21px;margin-bottom:8px}
+.small{font-size:16px}
+@media screen and (max-width:1280px){.slide{margin-left:0}}
+@media print{body{background:white}.slide{margin:0}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<section class="slide dark">
+  <div class="brand"><span class="mark" aria-hidden="true">+</span>Dawai Saathi</div>
+  <div class="cover">
+    <div><p class="kicker">Scaler × Wispr Flow Hackathon</p><h1>Daily medicine<br>check-ins by voice</h1><p class="lead">A voice-first medicine companion that helps older parents share their daily check-ins with family.</p></div>
+    <div class="voice-figure"><h3>Namaskar, Aaji.</h3><p>BP tablet · 5mg · 8:00 am</p><div class="orb">Baat karein</div><p>Speak in Marathi, Hindi, Hinglish or English.</p></div>
+  </div>
+  <div class="footer"><span>Dawai Saathi</span><span>Web · Android · iOS</span></div>
+</section>
+<section class="slide">
+  <div class="brand"><span class="mark" aria-hidden="true">+</span>Dawai Saathi</div>
+  <p class="kicker">The problem</p><h2>Families need to know what happened after a reminder.</h2>
+  <p class="lead">Parents managing daily medicines can have trouble with small text, complex menus and typing out symptoms.</p>
+  <div class="grid two">
+    <article class="card"><span class="tag">Parents over 60</span><h3>Respond in your own words</h3><p>One large button starts the conversation. The app reads the question aloud and offers yes and no controls.</p></article>
+    <article class="card accent"><span class="tag">Caregivers who live apart</span><h3>See the daily record</h3><p>Review responses, reported symptoms, pill stock and alerts from a responsive dashboard or the native app.</p></article>
+  </div>
+  <div class="footer"><span>Who it serves</span><span>02</span></div>
+</section>
+<section class="slide">
+  <div class="brand"><span class="mark" aria-hidden="true">+</span>Dawai Saathi</div>
+  <p class="kicker">The product</p><h2>Aaji checks in. Her caregiver sees the result.</h2>
+  <div class="grid three">
+    <article class="card"><span class="tag">Parent app</span><h3>Tap and speak</h3><p>Aaji hears a short question about the scheduled medicine in her chosen language.</p></article>
+    <article class="card"><span class="tag">Check-in</span><h3>Confirm and follow up</h3><p>“BP ki tablet li, but thoda dizzy feel ho raha hai.” The dose is confirmed and the app asks when the dizziness began.</p></article>
+    <article class="card accent"><span class="tag">Caregiver app</span><h3>Review the same record</h3><p>The transcript, response time, symptom and updated pill count appear in the shared dashboard.</p></article>
+  </div>
+  <div class="quote">The sample household begins with 12 BP tablets. One confirmed dose brings the count to 11.</div>
+  <div class="footer"><span>Sample workflow</span><span>03</span></div>
+</section>
+<section class="slide">
+  <div class="brand"><span class="mark" aria-hidden="true">+</span>Dawai Saathi</div>
+  <p class="kicker">Architecture</p><h2>One history across web and mobile</h2>
+  <div class="flow">
+    <article class="card"><h3>Web and Expo</h3><p>Browser sessions and securely stored device credentials</p></article><span class="arrow" aria-hidden="true">→</span>
+    <article class="card accent"><h3>FastAPI</h3><p>Role checks, conversation rules and notification queue</p></article><span class="arrow" aria-hidden="true">→</span>
+    <article class="card"><h3>SQLite + CogniCore</h3><p>Parent-scoped records and episodic recall</p></article>
+  </div>
+  <div class="grid two">
+    <article class="card"><h3>Memory before each check-in</h3><p>CogniCore retrieves up to three relevant past check-ins. A previous symptom is referred to as something the parent reported.</p></article>
+    <article class="card"><h3>Speech on each platform</h3><p>Browser and native speech APIs power the microphone and playback. Wispr Flow can dictate into the answer field on supported devices.</p></article>
+  </div>
+  <div class="footer"><span>Shared API, database and memory</span><span>04</span></div>
+</section>
+<section class="slide">
+  <div class="brand"><span class="mark" aria-hidden="true">+</span>Dawai Saathi</div>
+  <p class="kicker">Safety</p><h2>Only explicit confirmation updates inventory.</h2>
+  <div class="grid three">
+    <article class="card"><span class="tag">Unclear answer</span><h3>Ask again</h3><p>The app asks one clarifying question and offers accessible controls. A repeated request cannot subtract the same dose twice.</p></article>
+    <article class="card"><span class="tag">Silence</span><h3>Record no response</h3><p>Two timed listening attempts without a response create a caregiver alert and leave the pill count unchanged.</p></article>
+    <article class="card urgent"><span class="tag">Urgent report</span><h3>Surface help</h3><p>Reports such as chest pain or breathlessness create an urgent caregiver alert. Parents see a direct link to call 112 in India.</p></article>
+  </div>
+  <p class="note">Dawai Saathi records responses against caregiver-entered prescriptions. Scheduling and push delivery depend on device permissions and platform services.</p>
+  <div class="footer"><span>Source for 112 · Ministry of Home Affairs, India</span><span>05</span></div>
+</section>
+<section class="slide dark">
+  <div class="brand"><span class="mark" aria-hidden="true">+</span>Dawai Saathi</div>
+  <p class="kicker">Launch plan</p><h2>Start with a small family pilot.</h2>
+  <p class="lead">Measure whether parents can finish check-ins on their own and whether caregivers can act on alerts.</p>
+  <div class="milestones">
+    <article class="card"><span class="tag">Device testing</span><strong>Run on Android and iOS</strong><p class="small">Test speech by locale, notification permissions and reminder timing.</p></article>
+    <article class="card"><span class="tag">Family pilot</span><strong>Observe real check-ins</strong><p class="small">Track completion, ambiguous replies and caregiver acknowledgement times.</p></article>
+    <article class="card"><span class="tag">Release</span><strong>Deploy one HTTPS API</strong><p class="small">Configure push credentials, database backups and signed mobile builds.</p></article>
+  </div>
+  <div class="footer"><span>Dawai Saathi</span><span>06</span></div>
+</section>
+</body>
+</html>

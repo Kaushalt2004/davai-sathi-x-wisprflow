@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "Dawai Saathi",
+    "slug": "dawai-saathi",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F4EFE6",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.dawaisaathi.companion",
+      "infoPlist": {
+        "NSSpeechRecognitionUsageDescription": "Dawai Saathi uses speech recognition to understand medicine check-in responses from elderly parents.",
+        "NSMicrophoneUsageDescription": "Dawai Saathi uses the microphone for natural voice conversations about your daily medications."
+      }
+    },
+    "android": {
+      "package": "com.dawaisaathi.companion",
+      "permissions": [
+        "RECORD_AUDIO",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE",
+        "WAKE_LOCK"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#15803D"
+        }
+      ]
+    ]
+  }
+}

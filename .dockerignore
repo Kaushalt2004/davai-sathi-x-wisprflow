@@ -1,0 +1,14 @@
+.git
+.cognicore
+.env*
+.venv
+.verification-tools
+**/__pycache__
+.pytest_cache
+data
+backend
+mobile
+tests
+docs
+output
+tmp
