@@ -14,7 +14,9 @@ from .api import router
 
 @asynccontextmanager
 async def lifespan(app):
+    global _ready
     db.init()
+    _ready = True
     job = asyncio.create_task(push.worker()) if os.getenv("DAWAI_PUSH", "0") == "1" else None
     try:
         yield
@@ -29,13 +31,23 @@ async def lifespan(app):
 app = FastAPI(title="Dawai Saathi", version="1.0", lifespan=lifespan)
 
 
+_ready = False
+
+
 @app.middleware("http")
 async def protect(request: Request, handler):
+    global _ready
+    if not _ready:  # serverless hosts may skip the lifespan startup; make sure tables exist once
+        await asyncio.to_thread(db.init)
+        _ready = True
     api = request.url.path.startswith("/api/")
     if api and request.method in {"POST", "PUT", "DELETE", "PATCH"}:
         origin = request.headers.get("origin")
-        expected = os.getenv("DAWAI_ORIGIN", str(request.base_url).rstrip("/"))
-        if origin and origin != expected:
+        configured = os.getenv("DAWAI_ORIGIN")
+        # Behind a proxy (Vercel, Render) the app sees http:// while the browser uses https://, so compare hosts.
+        host = request.headers.get("x-forwarded-host") or request.headers.get("host") or ""
+        same_host = origin and origin.split("://", 1)[-1].rstrip("/") == host
+        if origin and not (origin == configured if configured else same_host):
             return JSONResponse({"detail": "Origin is not allowed"}, status_code=403)
     response = await handler(request)
     response.headers["X-Content-Type-Options"] = "nosniff"

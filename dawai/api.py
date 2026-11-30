@@ -422,19 +422,17 @@ class VoiceIntake(BaseModel):
     asked: Literal["name", "dose", "slots", "remaining", "confirm", "all"] | None = None
 
 
-SPOKEN = {}  # speech id -> (user id, text, language, expiry); short-lived, single process
-
-
 def remember_speech(user, text, language):
+    """Keep the reply text briefly in the database so the audio can be fetched by any server instance."""
     if not sarvam.enabled() or not text:
         return None
-    now = db.now()
-    for key in [k for k, v in SPOKEN.items() if v[3] < now]:
-        SPOKEN.pop(key, None)
-    if len(SPOKEN) > 500:
-        SPOKEN.clear()
     key = secrets.token_hex(16)
-    SPOKEN[key] = (user["id"], text, language, now + timedelta(minutes=10))
+    now = db.now()
+    with db.transaction(write=True) as conn:
+        if secrets.randbelow(20) == 0:
+            conn.execute("DELETE FROM spoken WHERE expires<?", (now.isoformat(),))
+        conn.execute("INSERT INTO spoken (id,user_id,text,language,expires) VALUES (?,?,?,?,?)",
+                     (key, user["id"], text, language, (now + timedelta(minutes=10)).isoformat()))
     return key
 
 
@@ -539,6 +537,8 @@ def _mark_taken(user, heard, hints, language, draft, pending_question, words, re
     done, missing, which = TAKEN_TEXT.get(language, TAKEN_TEXT["en"])
     said = intake.fold(heard)
     hinted = intake.fold((hints or {}).get("name") or "")
+    # The reply (which writes speech + memory) is always sent after this transaction closes.
+    problem = None
     with db.transaction(write=True) as conn:
         doses = conn.execute("SELECT * FROM doses WHERE parent_id=? AND day=? AND status<>'TAKEN' ORDER BY time",
                              (user["parent_id"], str(db.today()))).fetchall()
@@ -550,16 +550,19 @@ def _mark_taken(user, heard, hints, language, draft, pending_question, words, re
         if named:
             doses = [d for d in doses if d["name"] in named]
         elif len({d["name"] for d in doses}) > 1:
-            return reply(which, draft=None, stage="ask", asked=None, answered=True)
-        if not doses:
-            return reply(missing.format(name=", ".join(sorted(named)) or "medicine"), draft=None, stage="ask", asked=None, answered=True)
-        now = db.now().astimezone(db.IST).strftime("%H:%M")
-        due = [d for d in doses if d["time"] <= now]
-        dose = due[-1] if due else doses[0]  # the latest dose already due, else the next one
-        service.save_dose(conn, dose, status, [])
-        word = {"TAKEN": "taken", "NOT_TAKEN": "NOT taken", "WILL_TAKE_LATER": "will take later"}[status]
-        db.alert(conn, user["parent_id"], "dose", "warning" if status == "NOT_TAKEN" else "info",
-                 f'{dose["name"]} ({dose["time"]}) marked {word} by voice: "{heard[:120]}"', f'voice-{status}:{dose["id"]}')
+            problem = which
+        if not problem and not doses:
+            problem = missing.format(name=", ".join(sorted(named)) or "medicine")
+        if not problem:
+            now = db.now().astimezone(db.IST).strftime("%H:%M")
+            due = [d for d in doses if d["time"] <= now]
+            dose = due[-1] if due else doses[0]  # the latest dose already due, else the next one
+            service.save_dose(conn, dose, status, [])
+            word = {"TAKEN": "taken", "NOT_TAKEN": "NOT taken", "WILL_TAKE_LATER": "will take later"}[status]
+            db.alert(conn, user["parent_id"], "dose", "warning" if status == "NOT_TAKEN" else "info",
+                     f'{dose["name"]} ({dose["time"]}) marked {word} by voice: "{heard[:120]}"', f'voice-{status}:{dose["id"]}')
+    if problem:
+        return reply(problem, draft=None, stage="ask", asked=None, answered=True)
     if status != "TAKEN":
         skipped, later = SKIPPED_TEXT.get(language, SKIPPED_TEXT["en"])
         text = (skipped if status == "NOT_TAKEN" else later).format(name=dose["name"], time=dose["time"], caregiver=caregiver or "your caregiver")
@@ -692,9 +695,11 @@ def voice_medicine(form: VoiceIntake, request: Request, user=Depends(signed_in))
 
 @router.get("/speech/{key}", response_class=Response, responses={200: {"content": {"audio/mpeg": {}}}})
 def spoken_prompt(key: str, request: Request, user=Depends(signed_in)):
-    entry = SPOKEN.get(key)
-    if not entry or entry[0] != user["id"] or entry[3] < db.now():
+    with db.transaction() as conn:
+        row = conn.execute("SELECT user_id,text,language,expires FROM spoken WHERE id=?", (key,)).fetchone()
+    if not row or row["user_id"] != user["id"] or row["expires"] < db.now().isoformat():
         raise HTTPException(404, "Prompt unavailable")
+    entry = (row["user_id"], row["text"], row["language"])
     limited(request, "speech", 90, user["id"])
     try:
         audio = sarvam.synthesize(entry[1], entry[2])

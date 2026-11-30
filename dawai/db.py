@@ -10,7 +10,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 IST = ZoneInfo("Asia/Kolkata")
-DB_PATH = Path(os.getenv("DAWAI_DB", Path(__file__).resolve().parents[1] / "data" / "dawai.sqlite3"))
+# On Vercel only /tmp is writable (set SUPABASE_DB_URL there for real, lasting data).
+_DEFAULT_DB = Path("/tmp/dawai.sqlite3") if os.getenv("VERCEL") else Path(__file__).resolve().parents[1] / "data" / "dawai.sqlite3"
+DB_PATH = Path(os.getenv("DAWAI_DB", _DEFAULT_DB))
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS parents (
  id TEXT PRIMARY KEY, name TEXT NOT NULL, age INTEGER, language TEXT NOT NULL,
@@ -80,6 +82,13 @@ CREATE TABLE IF NOT EXISTS alerts (
 CREATE TABLE IF NOT EXISTS devices (
  token TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE
 );
+CREATE TABLE IF NOT EXISTS spoken (
+ id TEXT PRIMARY KEY, user_id TEXT NOT NULL, text TEXT NOT NULL, language TEXT NOT NULL, expires TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS voice_turns (
+ id INTEGER PRIMARY KEY, parent_id TEXT NOT NULL, role TEXT NOT NULL, text TEXT NOT NULL, created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS voice_turns_parent_time ON voice_turns(parent_id, created_at DESC);
 CREATE TABLE IF NOT EXISTS deliveries (
  id INTEGER PRIMARY KEY, token TEXT NOT NULL REFERENCES devices(token) ON DELETE CASCADE,
  kind TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, next_at TEXT NOT NULL,

@@ -53,5 +53,9 @@ def send(phone, text):
 
 def send_later(phone, text):
     """Fire and forget, so a slow WhatsApp call never delays the voice reply."""
-    if enabled() and number(phone):
+    if not (enabled() and number(phone)):
+        return
+    if os.getenv("VERCEL"):
+        send(phone, text)  # serverless: a background thread may be frozen once the response is sent
+    else:
         threading.Thread(target=send, args=(phone, text), daemon=True).start()

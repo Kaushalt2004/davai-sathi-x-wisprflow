@@ -1,0 +1,12 @@
+mobile/
+backend/
+docs/
+tests/
+output/
+scripts/
+data/
+.venv/
+.verification-tools/
+**/__pycache__/
+*.sqlite3
+.env
