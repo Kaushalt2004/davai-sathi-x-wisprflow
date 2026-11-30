@@ -10,6 +10,19 @@ pinned: false
 
 # Dawai Saathi
 
+## Quick start (no keys needed)
+
+```bash
+docker compose up --build
+```
+
+Open **http://localhost:8000** and click **Try the parent demo** (or caregiver demo). It runs with no secret keys:
+a local SQLite database, demo family data, and the browser's built-in voice.
+
+Optional keys (copy `.env.example` to `.env`): `SARVAM_API_KEY` (understanding + natural Indian voice),
+`SUPABASE_DB_URL` (Postgres), `WHATSAPP_TOKEN` + `WHATSAPP_PHONE_ID` (direct WhatsApp alerts to the caregiver).
+Talking uses **Wispr Flow**: hold your Flow shortcut on the page and speak.
+
 Dawai Saathi gives parents a large, voice-first check-in and gives caregivers a shared view of medicines, symptoms, stock and alerts. The responsive web app and dedicated Android and iOS app use the same accounts and records.
 
 ## Run the demo
