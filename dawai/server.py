@@ -32,14 +32,23 @@ app = FastAPI(title="Dawai Saathi", version="1.0", lifespan=lifespan)
 
 
 _ready = False
+STARTUP_ERROR = []
 
 
 @app.middleware("http")
 async def protect(request: Request, handler):
     global _ready
     if not _ready:  # serverless hosts may skip the lifespan startup; make sure tables exist once
-        await asyncio.to_thread(db.init)
-        _ready = True
+        try:
+            await asyncio.to_thread(db.init)
+            _ready = True
+            STARTUP_ERROR.clear()
+        except Exception as exc:  # keep serving pages; report the reason at /api/health
+            import logging
+            logging.getLogger("dawai").exception("Database setup failed")
+            STARTUP_ERROR[:] = [f"{type(exc).__name__}: {str(exc)[:300]}"]
+    if request.url.path == "/api/health" and STARTUP_ERROR:
+        return JSONResponse({"status": "error", "startup_error": STARTUP_ERROR[0]}, status_code=503)
     api = request.url.path.startswith("/api/")
     if api and request.method in {"POST", "PUT", "DELETE", "PATCH"}:
         origin = request.headers.get("origin")
